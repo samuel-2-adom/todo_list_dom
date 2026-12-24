@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Array & Loops</title>
+    <style>
+       @media (max-width: 380px) {
+            .practice_3 .head_input {
+                display: grid;
+                grid-template-columns: 1fr;
+                row-gap: 10px;
+                margin-bottom: 10px;
+            }
+
+            .practice_3 .result {
+                display: grid;
+                grid-template-columns: 1fr;
+                row-gap: 5px;
+            }
+
+            .sep1 {background-color: lightgrey;
+                border : 1px solid lightgray;
+                margin-bottom : 5px;}
+            }
+
+        @media (min-width: 381px) {
+            .practice_3 .result {display: grid;
+            grid-template-columns: 200px 140px 100px;
+            row-gap: 10px;
+            align-items: center;}
+            .practice_3 .head_input {display : grid;
+            grid-template-columns: 190px 130px 100px;
+            column-gap: 10px;
+            margin-bottom: 10px;
+            }
+            .sep1 {display : none};
+            }
+        
+
+        body {font-family: Arial;}
+        .sep {background-color: lightgrey;
+            border : 2px solid lightgrey;
+            margin : 60px 30px}
+        
+        
+           
+            .practice_3 .add {background-color: green;
+            width : 100px;
+            cursor: pointer;
+            border : 0 solid;
+            padding : 12px 20px;
+            color : white}
+            .practice_3 .delete {background-color: rgb(168, 49, 49);
+            border : 0 solid;
+            width : 100px;
+            padding : 12px 20px;
+            cursor: pointer;
+            color : white;}
+            .practice_3 .input,.practice_3 .date {padding-left : 20px;
+            padding : 10px 0 10px 10px;
+            font-size : 15px;
+            }
+    </style>
+</head>
+<body>
+    <div class="practice_1">
+        <p>Todo List</p>
+        <input class="js-todo-input" type="text" placeholder="Todo Name">
+        <button class="js-add-btn" onclick="pushArray1()">Add</button>
+    </div>
+
+    <div class="sep"></div>
+
+    <div class="practice_2">
+        <p>Todo List</p>
+        <input class="js-todo-input" type="text" placeholder="Todo Name">
+        <button class="js-add-btn" onclick="pushArray2()">Add</button>
+        <div class="result"></div>
+    </div>
+
+    <div class="sep"></div>
+
+    <div class="practice_3">
+        <p>Todo List</p>
+        <div class="head_input">
+            <input class="js-todo-input input" type="text" placeholder="Todo Name">
+            <input class="date" type="date">
+            <button class="js-add-btn add" onclick="pushArray3()">Add</button>
+        </div>
+        <div class="sep1"></div>
+        <div class="result"></div>
+        
+    </div>
+
+    <script>
+        const myArray = [] //first array
+        const myArray1 = [] //second array
+        const myArray2 = [{todo : 'Buy yame', date : 'tomorrow'}] //third array
+
+        //Display myArray 1 & 2 on start
+        displayOn1(myArray1)
+        displayOn2(myArray2)
+
+        //Reset input(date and text)
+        function resetInput(n) {
+            const input = document.querySelector(`.${n} .js-todo-input`);
+            const input_date = document.querySelector('.practice_3 .date')
+            input.value = ''
+            input_date.value = ''
+        }
+
+        //Displays Array1
+        function displayOn1(array) {
+            let td = ''
+            for (let i = 0; i <= array.length-1; i++) {
+                const value = array[i]
+                const html = `<p>${value}</p>`
+                td += html;
+            }
+            document.querySelector('.practice_2 .result').innerHTML = td
+        }
+       
+        //Deletes from Array2
+        function delete_todo(index) {
+            myArray2.splice(index,1);
+            displayOn2(myArray2)
+        }
+
+        //Displays Array2
+        function displayOn2(array) {
+            let td = ''
+            for (let i = 0; i <= array.length-1; i++) {
+                const value = array[i]
+                const html = `
+                    <div>
+                        ${value['todo']}
+                    </div>
+
+                    <div>
+                        ${value['date']}
+                    </div>
+
+                    <div>
+                        <button class='delete' onclick="delete_todo(${i})">
+                            Delete
+                        </button>
+                    </div>
+                    
+                    <div class="sep1"></div>`
+                td += html;
+            }
+            document.querySelector('.practice_3 .result').innerHTML = td
+        }
+
+        
+        //Append to Array
+        function pushArray1() {
+            const input = document.querySelector('.practice_1 .js-todo-input');
+            let todo = input.value;
+            myArray.push(todo);
+    
+            console.log(myArray)
+            resetInput('practice_1')
+        }
+
+        //Append to Array1
+        function pushArray2() {
+            const input = document.querySelector('.practice_2 .js-todo-input');
+            let todo = input.value;
+            myArray1.push(todo);
+            resetInput('practice_2')
+            displayOn1(myArray1)        
+        }
+
+        //Append to Array2
+        function pushArray3() {
+            const input = document.querySelector('.practice_3 .js-todo-input');
+            const input_date = document.querySelector('.practice_3 .date');
+            let todo = input.value;
+            let date = input_date.value;
+            myArray2.push({todo : todo,date : date});
+            resetInput('practice_3')
+            displayOn2(myArray2) 
+        }
+
+    </script>
+</body>
+</html>
