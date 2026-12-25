@@ -96,7 +96,7 @@
     <script>
         const myArray = [] //first array
         const myArray1 = [] //second array
-        const myArray2 = [] //third array
+        const myArray2 = JSON.parse(localStorage.getItem("todo")) || []//third array
 
         //Display myArray 1 & 2 on start
         displayOn1(myArray1)
@@ -124,7 +124,8 @@
         //Deletes from Array2
         function delete_todo(index) {
             myArray2.splice(index,1);
-            displayOn2(myArray2)
+            displayOn2(myArray2);
+            localStorage.setItem("todo",(JSON.stringify(myArray2)));
         }
 
         //Displays Array2
@@ -179,7 +180,8 @@
             let date = input_date.value;
             myArray2.push({todo : todo,date : date});
             resetInput('practice_3')
-            displayOn2(myArray2) 
+            displayOn2(myArray2)
+            localStorage.setItem("todo",(JSON.stringify(myArray2)))
         }
 
     </script>
